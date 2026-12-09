@@ -1,7 +1,6 @@
 # Secrets — never commit
 .env
 .env.*
-!.env.example
 
 # Node
 node_modules/
@@ -11,7 +10,7 @@ dist/
 # Throwaway prototypes built by the skill
 Product management/
 
-# Local Claude Code project config (the plugin ships from skills/, not here)
+# Local Claude Code project config (the plugin ships from plugin/, not here)
 .claude/
 
 # Local backup of the git dir — never commit

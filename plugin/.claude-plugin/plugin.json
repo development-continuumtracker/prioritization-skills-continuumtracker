@@ -1,0 +1,10 @@
+{
+  "name": "continuum",
+  "displayName": "Continuum Tracker",
+  "version": "0.5.3",
+  "description": "Work with Ideas and What features to build next in Continuum Tracker from your coding agent, and make evidence-backed analysis and decision reports as PDFs, build plans, one-off prototypes for stakeholder feedback and builds of an approved plan in your working folder on your computer, through the Continuum Tracker MCP server",
+  "author": {
+    "name": "Continuum Tracker"
+  },
+  "keywords": ["continuum", "ideas", "opportunities", "reports", "mcp"]
+}
