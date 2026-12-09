@@ -1,0 +1,8 @@
+Third-party files in this repository, under their own licences:
+
+Geist (Geist-Variable.woff2), version 1.4.2
+  Location: plugin/skills/analyze/report/fonts/
+  Copyright (c) 2023 Vercel, in collaboration with basement.studio (https://github.com/vercel/geist-font)
+  Licensed under the SIL Open Font License, Version 1.1.
+  The full licence text is in plugin/skills/analyze/report/fonts/OFL.txt.
+  The fonts are not covered by the MIT License of this repository.

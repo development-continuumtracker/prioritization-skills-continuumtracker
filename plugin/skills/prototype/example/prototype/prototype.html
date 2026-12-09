@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<!-- Continuum prototype skill 0.4.0, template proto@1, analysis 2026-12-02T10:15:00.000Z, option 1, version 4. One-off. Not the real app. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype, not the real app</title>
+<style>
+:root {
+--look-bg: #ffffff;
+--look-surface: #eef5f4;
+--look-text: #12302d;
+--look-muted: #4f6b67;
+--look-primary: #0f766e;
+--look-on-primary: #ffffff;
+--look-border: #cfe0dd;
+--look-radius: 12px;
+--look-font: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+</style>
+<style>
+.mock { background: var(--look-surface); color: var(--look-text); font-family: var(--look-font); font-size: 15px; line-height: 1.5 }
+.mock .topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 28px; padding: 0 24px; background: #0b3b38; color: #ffffff }
+.mock .brand { display: inline-flex; align-items: center; gap: 10px; padding: 14px 0 }
+.mock .logo { color: #f2643d }
+.mock .app-name { font-weight: 700 }
+.mock .menu { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 }
+.mock .menu-item { display: inline-block; padding: 17px 12px 14px; color: #a7d7d1; font-weight: 600; border-bottom: 3px solid #0b3b38 }
+.mock .menu-item.is-active { color: #ffffff; border-bottom-color: #f2643d }
+.mock .who { display: inline-flex; align-items: center; gap: 10px; color: #a7d7d1; font-size: 14px }
+.mock .avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: #f2643d; color: #ffffff; font-size: 13px; font-weight: 700 }
+.mock .hero { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 28px 24px 24px; background: linear-gradient(120deg, #0f766e, #14b8a6); color: #ffffff }
+.mock .hero h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.2; font-weight: 700 }
+.mock .hero .muted { margin: 0; color: #ccfbf1; font-size: 15px }
+.mock .page { padding: 20px 24px 28px }
+.mock p { margin: 0 0 8px }
+.mock .muted { color: var(--look-muted); font-size: 14px }
+.mock .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px }
+.mock .chip { padding: 4px 14px; background: var(--look-bg); color: var(--look-muted); font-size: 14px; font-weight: 600; border: 1px solid var(--look-border); border-radius: 999px }
+.mock .chip.is-active { background: #0b3b38; color: #ffffff; border-color: #0b3b38 }
+.mock .notice { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 16px; padding: 12px 16px; background: #fff4ef; color: #7a2e16; border: 1px solid #f9c3b0; border-radius: var(--look-radius) }
+.mock .card { margin: 0 0 16px; padding: 18px 20px; background: var(--look-bg); border-left: 5px solid #94a3b8; border-radius: var(--look-radius); box-shadow: 0 1px 3px rgba(11, 59, 56, 0.16) }
+.mock .card.is-open { border-left-color: #22c55e }
+.mock .card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 0 0 12px }
+.mock .card-head h3 { margin: 0; font-size: 17px }
+.mock .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #f2643d; color: #ffffff; font-weight: 700; border-radius: 999px; box-shadow: 0 2px 6px rgba(242, 100, 61, 0.35) }
+.mock .select { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--look-bg); font-weight: 600; border: 1px solid var(--look-border); border-radius: var(--look-radius) }
+.mock .action-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 0 0 16px }
+.mock .hint { margin: 6px 0 0; color: var(--look-muted); font-size: 13px }
+.mock .status { display: inline-block; padding: 2px 12px; background: #e2e8f0; color: #334155; font-size: 13px; font-weight: 700; border-radius: 999px }
+.mock .status.is-open { background: #dcfce7; color: #166534 }
+.mock .status.is-done { background: #ccfbf1; color: #0f766e }
+.mock .status.is-waiting { background: #fef3c7; color: #92400e }
+.mock .facts { border-collapse: collapse; margin: 0 0 8px }
+.mock .facts th, .mock .facts td { padding: 4px 18px 4px 0; text-align: left; vertical-align: top }
+.mock .facts th { color: var(--look-muted); font-size: 14px; font-weight: 400 }
+.mock details { margin: 12px 0 0; padding: 12px 16px; background: var(--look-surface); border-radius: var(--look-radius) }
+.mock summary { color: var(--look-primary); font-weight: 600; cursor: pointer }
+.mock .list { background: var(--look-bg); border-radius: var(--look-radius); box-shadow: 0 1px 3px rgba(11, 59, 56, 0.16); overflow: hidden }
+.mock .data { width: 100%; border-collapse: collapse }
+.mock .data th, .mock .data td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--look-border) }
+.mock .data th { color: var(--look-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em }
+.mock .data .num { text-align: right; font-variant-numeric: tabular-nums }
+.mock .data .total td { font-weight: 700; background: var(--look-surface); border-bottom: 0 }
+.mock .person { display: inline-flex; align-items: center; gap: 10px }
+.mock .person .avatar { width: 28px; height: 28px; background: var(--look-primary); font-size: 12px }
+.mock svg { flex: none }
+</style>
+<style>
+html { background: #e4e4e7 }
+body { margin: 0; padding: 24px 16px 48px; color: #18181b; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5 }
+main.prototype { display: block; max-width: 1080px; margin: 0 auto }
+.screen { margin: 0 0 32px; background: #ffffff; border: 1px solid #a1a1aa; border-radius: 12px; overflow: hidden }
+.prototype-banner { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 3 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #422006 !important; background: #fcd34d !important; margin: 0; padding: 10px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-weight: 600; line-height: 1.5; border-bottom: 1px solid #d97706 }
+.one-off { display: inline-block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 3 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 13px !important; color: #18181b !important; background: #e4e4e7 !important; margin-left: 8px; padding: 0 6px; font-weight: 600; border-radius: 4px; white-space: nowrap }
+.screen-marker { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 2 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #1e1b4b !important; background: #e0e7ff !important; margin: 0; padding: 8px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-weight: 600; line-height: 1.5; border-bottom: 1px solid #a5b4fc }
+.assumption-note { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 2 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #7c2d12 !important; background: #ffedd5 !important; margin: 0; padding: 8px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; line-height: 1.5; border-bottom: 1px solid #fdba74 }
+.change-note { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 2 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #134e4a !important; background: #ccfbf1 !important; margin: 0; padding: 8px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; line-height: 1.5; border-bottom: 1px solid #5eead4 }
+.mock { contain: paint !important; position: relative !important; z-index: 0 !important; isolation: isolate !important }
+main.frame-phone .mock { max-width: 390px; margin-left: auto; margin-right: auto }
+main.frame-terminal .mock { font-family: Consolas, Menlo, monospace }
+.intro { padding: 20px 24px; background: #ffffff; color: #18181b; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.55 }
+.intro h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25 }
+.intro h2 { margin: 24px 0 8px; font-size: 18px }
+.intro h3 { margin: 16px 0 6px; font-size: 15px; color: #52525b }
+.intro p { margin: 0 0 10px; max-width: 760px }
+.intro .lead { font-size: 17px }
+.intro table { width: 100%; border-collapse: collapse; font-size: 14px }
+.intro th, .intro td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #e4e4e7 }
+.intro th { color: #52525b; font-weight: 600; background: #f4f4f5 }
+.intro .journey { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none }
+.intro .journey li { padding: 4px 0 }
+.intro .journey li.changed a { display: inline-block; padding: 2px 12px; color: #1e1b4b; background: #e0e7ff; border: 1px solid #a5b4fc; border-radius: 999px; text-decoration: none }
+.intro .journey li + li::before { content: "→"; margin: 0 8px 0 0; color: #71717a; font-weight: 400 }
+.intro .side-path { margin: 8px 0 0; color: #52525b }
+.intro a { color: #1d4ed8; font-weight: 600 }
+.screen-nav { display: flex; gap: 20px; padding: 12px 16px; background: #fafafa; border-top: 1px solid #e4e4e7; font-size: 15px }
+.screen-nav a { color: #1d4ed8; font-weight: 600 }
+main:not(:has(.screen:target)) .screen:not(#start) { display: none }
+main:has(.screen:target) .screen:not(:target) { display: none }
+@media print { html, body { background: #ffffff } body { padding: 0 } .screen { display: block !important; break-after: page; margin: 0; border: 0; border-radius: 0 } .screen-nav { display: none !important } .prototype-banner, .one-off, .screen-marker, .assumption-note, .change-note { -webkit-print-color-adjust: exact; print-color-adjust: exact } }
+</style>
+</head>
+<body>
+<main class="prototype frame-web">
+<section class="screen" id="start">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">This screen explains the prototype.</p>
+<div class="mock">
+<div class="intro">
+<h1>Export approved timesheets in payroll formats</h1>
+<p class="lead">Clinic managers retype approved timesheets into their payroll system by hand each pay period.</p>
+<p>This prototype shows what the plan would change, screen by screen, with invented example data. Each screen names the use case it tests. Tell the person who is showing it to you what you would change, naming the screen.</p>
+<h2>Use cases</h2>
+<table>
+<tr><th>ID</th><th>Who</th><th>Situation</th><th>What they need</th></tr>
+<tr><td>U1</td><td>Clinic manager</td><td>Closes a pay period, then retypes every person&#39;s approved hours into the payroll system</td><td>A file with approved hours and overtime that the payroll system imports</td></tr>
+<tr><td>U2</td><td>Clinic manager</td><td>Runs payroll a few days after the pay period closed</td><td>The file ready to download on the hours page, and hidden from staff</td></tr>
+<tr><td>U3</td><td>Clinic manager</td><td>Approves hours after the pay period has closed</td><td>The late hours in the next pay period&#39;s file, so none are lost</td></tr>
+</table>
+<h2>Customer journey</h2>
+<h3>Today</h3>
+<ol class="journey">
+<li>Approve hours</li>
+<li>Close pay period</li>
+<li>Retype into payroll</li>
+<li>Payroll runs</li>
+</ol>
+<h3>After the change</h3>
+<ol class="journey">
+<li>Approve hours</li>
+<li>Close pay period</li>
+<li class="changed"><a href="#s1">U1 App builds file</a></li>
+<li class="changed"><a href="#s2">U2 Download file</a></li>
+<li>Payroll imports file</li>
+</ol>
+<p class="side-path">U2 has two screens, the manager on <a href="#s2">S2</a> and staff on <a href="#s3">S3</a>.</p>
+<p class="side-path">A side path after Close pay period.</p>
+<ol class="journey">
+<li class="changed"><a href="#s4">U3 Late hours wait</a></li>
+</ol>
+<h2>What the plan already decided</h2>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>There is no customer evidence yet. Plan from market evidence only?</td><td>Yes, by your choice</td></tr>
+<tr><td>Export at the close of each pay period, or at any time?</td><td>At the close of each pay period</td></tr>
+<tr><td>Who gets the file, managers only or staff too?</td><td>Managers only</td></tr>
+<tr><td>A file to import, or a direct sync with the payroll system?</td><td>A file to import</td></tr>
+<tr><td>Which file format comes first?</td><td>A CSV file with one row per person and pay period</td></tr>
+</table>
+</div>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a> <a href="#s1">Next screen</a></nav>
+</section>
+<section class="screen" id="s1">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">Screen S1 tests U1, a file with approved hours and overtime that the payroll system imports.</p>
+<div class="mock">
+<div class="topbar">
+<span class="brand"><svg class="logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 3" fill="none" stroke="var(--look-on-primary)" stroke-width="2.5"/></svg><span class="app-name">Example Labs Timesheets</span></span>
+<span class="menu"><span class="menu-item">Hours</span><span class="menu-item">Approvals</span><span class="menu-item is-active">Pay periods</span></span>
+<span class="who">Clinic manager<span class="avatar">CM</span></span>
+</div>
+<div class="hero">
+<div>
+<h2>Pay periods</h2>
+<p class="muted">Harbor Clinic, 4 people</p>
+</div>
+</div>
+<div class="page">
+<div class="notice"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><strong>Pay period closed.</strong> The payroll file for 1 to 30 Nov 2026 is ready on the hours page.</span></div>
+<div class="card">
+<div class="card-head"><h3>1 to 30 Nov 2026</h3><span class="status">Closed</span></div>
+<table class="facts">
+<tr><th>Payroll file</th><td>payroll-november-2026.csv</td></tr>
+<tr><th>Built</th><td>When you closed the pay period, on 1 Dec 2026</td></tr>
+<tr><th>Holds</th><td>One row per person, with approved hours and overtime</td></tr>
+</table>
+<details open>
+<summary>Preview of the payroll file</summary>
+<table class="data">
+<tr><th>Person</th><th class="num">Approved hours</th><th class="num">Overtime</th></tr>
+<tr><td>Avery Hill</td><td class="num">152.00</td><td class="num">4.50</td></tr>
+<tr><td>Casey Brook</td><td class="num">160.00</td><td class="num">8.00</td></tr>
+<tr><td>Jordan Lake</td><td class="num">140.50</td><td class="num">0.00</td></tr>
+<tr><td>Riley Stone</td><td class="num">120.00</td><td class="num">2.00</td></tr>
+</table>
+</details>
+</div>
+<div class="card is-open">
+<div class="card-head"><h3>1 to 31 Dec 2026</h3><span class="status is-open">Open</span></div>
+<p class="muted">Hours approved from now on go into this pay period.</p>
+</div>
+</div>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a> <a href="#s2">Next screen</a></nav>
+</section>
+<section class="screen" id="s2">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">Screen S2 tests U2, the file ready to download on the hours page, and hidden from staff.</p>
+<p class="change-note">Edited on request in P2, not in the plan yet.</p>
+<div class="mock">
+<div class="topbar">
+<span class="brand"><svg class="logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 3" fill="none" stroke="var(--look-on-primary)" stroke-width="2.5"/></svg><span class="app-name">Example Labs Timesheets</span></span>
+<span class="menu"><span class="menu-item is-active">Hours</span><span class="menu-item">Approvals</span><span class="menu-item">Pay periods</span></span>
+<span class="who">Clinic manager<span class="avatar">CM</span></span>
+</div>
+<div class="hero">
+<div>
+<h2>Hours</h2>
+<p class="muted">Approved hours per person</p>
+</div>
+</div>
+<div class="page">
+<div class="chips"><span class="chip is-active">All people</span><span class="chip">With overtime</span></div>
+<div class="action-row">
+<span class="select">1 to 30 Nov 2026, closed</span>
+<div>
+<span class="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg>Download payroll file for 1 to 30 Nov 2026</span>
+<p class="hint">A CSV file your payroll system imports, one row per person.</p>
+</div>
+</div>
+<div class="list">
+<table class="data">
+<tr><th>Person</th><th class="num">Approved hours</th><th class="num">Overtime</th></tr>
+<tr><td><span class="person"><span class="avatar">AH</span>Avery Hill</span></td><td class="num">152.00</td><td class="num">4.50</td></tr>
+<tr><td><span class="person"><span class="avatar">CB</span>Casey Brook</span></td><td class="num">160.00</td><td class="num">8.00</td></tr>
+<tr><td><span class="person"><span class="avatar">JL</span>Jordan Lake</span></td><td class="num">140.50</td><td class="num">0.00</td></tr>
+<tr><td><span class="person"><span class="avatar">RS</span>Riley Stone</span></td><td class="num">120.00</td><td class="num">2.00</td></tr>
+<tr class="total"><td>Total</td><td class="num">572.50</td><td class="num">14.50</td></tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a> <a href="#s3">Next screen</a></nav>
+</section>
+<section class="screen" id="s3">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">Screen S3 tests U2, the file ready to download on the hours page, and hidden from staff.</p>
+<div class="mock">
+<div class="topbar">
+<span class="brand"><svg class="logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 3" fill="none" stroke="var(--look-on-primary)" stroke-width="2.5"/></svg><span class="app-name">Example Labs Timesheets</span></span>
+<span class="menu"><span class="menu-item is-active">Hours</span></span>
+<span class="who">Staff member<span class="avatar">RS</span></span>
+</div>
+<div class="hero">
+<div>
+<h2>Your hours</h2>
+<p class="muted">Hours your manager approved</p>
+</div>
+</div>
+<div class="page">
+<div class="action-row">
+<span class="select">1 to 30 Nov 2026, closed</span>
+</div>
+<div class="list">
+<table class="data">
+<tr><th>Work date</th><th class="num">Approved hours</th><th class="num">Overtime</th></tr>
+<tr><td>Mon 3 Nov 2026</td><td class="num">8.00</td><td class="num">0.00</td></tr>
+<tr><td>Tue 4 Nov 2026</td><td class="num">8.00</td><td class="num">0.00</td></tr>
+<tr><td>Thu 6 Nov 2026</td><td class="num">10.00</td><td class="num">2.00</td></tr>
+<tr><td>More days</td><td class="num">94.00</td><td class="num">0.00</td></tr>
+<tr class="total"><td>Total</td><td class="num">120.00</td><td class="num">2.00</td></tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a> <a href="#s4">Next screen</a></nav>
+</section>
+<section class="screen" id="s4">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">Screen S4 tests U3, the late hours in the next pay period&#39;s file, so none are lost.</p>
+<p class="assumption-note">This screen shows an assumption of the plan, A1, so tell us if it is wrong.</p>
+<div class="mock">
+<div class="topbar">
+<span class="brand"><svg class="logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 3" fill="none" stroke="var(--look-on-primary)" stroke-width="2.5"/></svg><span class="app-name">Example Labs Timesheets</span></span>
+<span class="menu"><span class="menu-item">Hours</span><span class="menu-item is-active">Approvals</span><span class="menu-item">Pay periods</span></span>
+<span class="who">Clinic manager<span class="avatar">CM</span></span>
+</div>
+<div class="hero">
+<div>
+<h2>Approvals</h2>
+<p class="muted">Hours that wait for your approval</p>
+</div>
+</div>
+<div class="page">
+<div class="notice"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><strong>Hours approved.</strong> The pay period 1 to 30 Nov 2026 is already closed, so these hours go into the payroll file for 1 to 31 Dec 2026.</span></div>
+<div class="list">
+<table class="data">
+<tr><th>Person</th><th>Work date</th><th class="num">Hours</th><th>Paid in</th><th>Status</th></tr>
+<tr><td><span class="person"><span class="avatar">RS</span>Riley Stone</span></td><td>Sat 29 Nov 2026</td><td class="num">6.00</td><td>1 to 31 Dec 2026</td><td><span class="status is-done">Approved</span></td></tr>
+<tr><td><span class="person"><span class="avatar">JL</span>Jordan Lake</span></td><td>Tue 2 Dec 2026</td><td class="num">7.50</td><td>1 to 31 Dec 2026</td><td><span class="status is-waiting">Waiting</span></td></tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a></nav>
+</section>
+</main>
+</body>
+</html>

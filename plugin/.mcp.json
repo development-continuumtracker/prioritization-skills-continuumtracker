@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "continuum": {
+      "type": "http",
+      "url": "${CONTINUUM_BASE_URL}/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CONTINUUM_API_KEY}"
+      }
+    }
+  }
+}

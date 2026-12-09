@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Continuum prototype skill 0.4.0, template proto@1, analysis none, option none, version 1. One-off. Not the real app. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype, not the real app</title>
+<style>
+:root {
+--look-bg: #ffffff;
+--look-surface: #f4f4f5;
+--look-text: #18181b;
+--look-muted: #52525b;
+--look-primary: #3f3f46;
+--look-on-primary: #ffffff;
+--look-border: #d4d4d8;
+--look-radius: 6px;
+--look-font: system-ui, 'Segoe UI', Arial, sans-serif;
+}
+</style>
+<style>
+.mock { background: var(--look-bg); color: var(--look-text); font-family: var(--look-font); font-size: 15px; line-height: 1.5 }
+</style>
+<style>
+html { background: #e4e4e7 }
+body { margin: 0; padding: 24px 16px 48px; color: #18181b; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5 }
+main.prototype { display: block; max-width: 1080px; margin: 0 auto }
+.screen { margin: 0 0 32px; background: #ffffff; border: 1px solid #a1a1aa; border-radius: 12px; overflow: hidden }
+.prototype-banner { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 3 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #422006 !important; background: #fcd34d !important; margin: 0; padding: 10px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-weight: 600; line-height: 1.5; border-bottom: 1px solid #d97706 }
+.one-off { display: inline-block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 3 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 13px !important; color: #18181b !important; background: #e4e4e7 !important; margin-left: 8px; padding: 0 6px; font-weight: 600; border-radius: 4px; white-space: nowrap }
+.screen-marker { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 2 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #1e1b4b !important; background: #e0e7ff !important; margin: 0; padding: 8px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-weight: 600; line-height: 1.5; border-bottom: 1px solid #a5b4fc }
+.assumption-note { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 2 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #7c2d12 !important; background: #ffedd5 !important; margin: 0; padding: 8px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; line-height: 1.5; border-bottom: 1px solid #fdba74 }
+.change-note { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 2 !important; transform: none !important; clip-path: none !important; filter: none !important; height: auto !important; overflow: visible !important; font-size: 15px !important; color: #134e4a !important; background: #ccfbf1 !important; margin: 0; padding: 8px 16px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; line-height: 1.5; border-bottom: 1px solid #5eead4 }
+.mock { contain: paint !important; position: relative !important; z-index: 0 !important; isolation: isolate !important }
+main.frame-phone .mock { max-width: 390px; margin-left: auto; margin-right: auto }
+main.frame-terminal .mock { font-family: Consolas, Menlo, monospace }
+.intro { padding: 20px 24px; background: #ffffff; color: #18181b; font-family: system-ui, 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.55 }
+.intro h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25 }
+.intro h2 { margin: 24px 0 8px; font-size: 18px }
+.intro h3 { margin: 16px 0 6px; font-size: 15px; color: #52525b }
+.intro p { margin: 0 0 10px; max-width: 760px }
+.intro .lead { font-size: 17px }
+.intro table { width: 100%; border-collapse: collapse; font-size: 14px }
+.intro th, .intro td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #e4e4e7 }
+.intro th { color: #52525b; font-weight: 600; background: #f4f4f5 }
+.intro .journey { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none }
+.intro .journey li { padding: 4px 0 }
+.intro .journey li.changed a { display: inline-block; padding: 2px 12px; color: #1e1b4b; background: #e0e7ff; border: 1px solid #a5b4fc; border-radius: 999px; text-decoration: none }
+.intro .journey li + li::before { content: "→"; margin: 0 8px 0 0; color: #71717a; font-weight: 400 }
+.intro .side-path { margin: 8px 0 0; color: #52525b }
+.intro a { color: #1d4ed8; font-weight: 600 }
+.screen-nav { display: flex; gap: 20px; padding: 12px 16px; background: #fafafa; border-top: 1px solid #e4e4e7; font-size: 15px }
+.screen-nav a { color: #1d4ed8; font-weight: 600 }
+main:not(:has(.screen:target)) .screen:not(#start) { display: none }
+main:has(.screen:target) .screen:not(:target) { display: none }
+@media print { html, body { background: #ffffff } body { padding: 0 } .screen { display: block !important; break-after: page; margin: 0; border: 0; border-radius: 0 } .screen-nav { display: none !important } .prototype-banner, .one-off, .screen-marker, .assumption-note, .change-note { -webkit-print-color-adjust: exact; print-color-adjust: exact } }
+</style>
+</head>
+<body>
+<main class="prototype frame-web">
+<section class="screen" id="start">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">This screen explains the prototype.</p>
+<div class="mock">
+<div class="intro">
+<h1>{The title of the plan}</h1>
+<p class="lead">{The first sentence of the plan summary}</p>
+<p>This prototype shows what the plan would change, screen by screen, with invented example data. Each screen names the use case it tests. Tell the person who is showing it to you what you would change, naming the screen.</p>
+<h2>Use cases</h2>
+<table>
+<tr><th>ID</th><th>Who</th><th>Situation</th><th>What they need</th></tr>
+<tr><td>U1</td><td>{Who}</td><td>{Situation}</td><td>{What they need}</td></tr>
+</table>
+<h2>Customer journey</h2>
+<h3>Today</h3>
+<ol class="journey">
+<li>{A step of today}</li>
+<li>{The next step of today}</li>
+</ol>
+<h3>After the change</h3>
+<ol class="journey">
+<li>{A step that does not change}</li>
+<li class="changed"><a href="#s1">U1 {The label of a changed step}</a></li>
+</ol>
+<h2>What the plan already decided</h2>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>{Question}</td><td>{Answer}</td></tr>
+</table>
+</div>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a> <a href="#s1">Next screen</a></nav>
+</section>
+<section class="screen" id="s1">
+<p class="prototype-banner">Prototype, not the real app. Front-end only, with invented example data. Nothing here is saved or sent. <span class="one-off">One-off</span></p>
+<p class="screen-marker">Screen S1 tests U1, {what they need}.</p>
+<p class="assumption-note">This screen shows an assumption of the plan, A1, so tell us if it is wrong.</p>
+<p class="change-note">Edited on request in P1, not in the plan yet.</p>
+<div class="mock">
+<p>{The real screen of the app at this step, rebuilt in the app look of step 4, with the planned change inside it and invented example data}</p>
+</div>
+<nav class="screen-nav"><a href="#start">Start</a></nav>
+</section>
+</main>
+</body>
+</html>

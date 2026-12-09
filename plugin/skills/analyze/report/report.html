@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum Tracker report</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body><pre id="continuum-checks" hidden></pre>
+<table class="frame"><thead class="frame-head"><tr><td class="frame-cell"><div id="running-header" class="running-header"></div></td></tr></thead>
+<tbody><tr><td class="frame-cell">
+<main id="report" class="report">
+<section id="warning-page" class="warning-page" hidden></section>
+<section id="part-a" class="part part-a"><div id="part-a-page-1" class="a-page"></div><div id="part-a-page-2" class="a-page"></div></section>
+<section id="part-b" class="part part-b"></section>
+<section id="part-c" class="part part-c"></section>
+<section id="part-d" class="part part-d" hidden></section>
+</main>
+</td></tr></tbody></table>
+<script src="collect.js"></script>
+<script src="report-schema.js"></script>
+<script src="report-data.js"></script>
+<script src="report-data-A.js"></script>
+<script src="report-data-B.js"></script>
+<script src="report-data-C.js"></script>
+<script src="previous-data.js"></script>
+<script src="previous-data-A.js"></script>
+<script src="previous-data-B.js"></script>
+<script src="previous-data-C.js"></script>
+<script src="report-text.js"></script>
+<script src="code-notes.js"></script>
+<script src="render.js"></script>
+</body>
+</html>

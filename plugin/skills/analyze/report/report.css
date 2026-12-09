@@ -1,0 +1,1180 @@
+/* Continuum Tracker report: A4 print styles (the research article's type, the website's cards and the app's
+   charts).
+   Sizes come from the research article "Idea A or idea B? Can AI make the call?" of the public website
+   (assets/css/research.css, research-graphics.css, base.css, sections.css .post__body), converted with one factor: the
+   article's text column (.rs-article__body) is 772 px wide and the report's is 166 mm (A4 less 22 mm side margins), so
+   1 px is 0.215 mm (0.61 pt) here. The cards, the eyebrow and the diagram boxes are the website's (sections.css
+   .compare-card--boxed and .ctx__box, components.css .eyebrow), with the same factor. The charts are the app's
+   "Total over time" chart and its legend: on white, a light dashed horizontal
+   grid, both axes labelled, the legend under the chart with round dots. Spacing is compact: body line height 1.5.
+
+   Four text sizes, nothing else (no other size; uppercase and letter spacing only on the eyebrow):
+     title    20.7 pt, weight 800, line height 1.05, ink     the article title (.hero__title, 34 px)
+     heading  15.8 pt, weight 800, line height 1.08, ink     the article's h2 (.post__body h2, 26 px)
+     body       11 pt, weight 400, line height 1.5,  ink     the app's .type-body colour (--foreground)
+     small     9.1 pt, weight 400, line height 1.45, slate   captions, legends, tables, notes (.text-note, 15 px)
+   The eyebrow is the small size, uppercase, letter-spaced 0.08em, weight 600, violet (the website's .eyebrow).
+   The title and the headings are 800. The body and small styles have one bold, 600, always in ink: the table head
+   rows, the lead words (the status word, the verdict word of an evidence cell, the name of a market pattern), the
+   counts of the evidence cells, the problem names of a decision, the eyebrows, the diagram boxes, the labels and the
+   status badge. The words after a label are 400. Nothing else is bold.
+
+   Font: Geist, the font of the app and of the website, bundled as fonts/Geist-Variable.woff2 (the file the app
+   ships, geist 1.4.2 by Vercel, SIL OFL 1.1). Colours are fixed opaque hex values, never alpha (translucent
+   wide-gamut colours print wrong): ink #3e3255 (app --foreground, the colour of body text), slate #64748b (app
+   --muted-foreground, small and secondary text only), violet #6d28d9 (website --c-primary: eyebrows, links, the
+   Predictable box), border #e5e5e5 (website and app --border, oklch(0.922 0 0), also the chart grid), lavender
+   #f1f0fd (website --surface-band: table head rows, notes), logo blue #292478 (website --surface-footer). The card
+   border #dfdfe6 is the website's card shadow colour rgba(28, 26, 78, .14) on white, made opaque, because a shadow
+   needs alpha. The One-off box is the website's grey box, #e4e4e7 with #18181b text. The status badge takes the app's
+   opaque tile pairs: green #dcfce7 / #15803d, yellow #fef9c3 / #a16207, red #fee2e2 / #b91c1c, blue #d9f5ff / #0084d1.
+   Chart lines keep the app's colours: existing solutions #5046e5 (app --primary), traction #008236 (green-700,
+   oklch(0.527 0.154 150.069)), destructive #e7000b (oklch(0.577 0.245 27.325)). Decision candidates:
+   A #5046e5 (--chart-1), B #008236 (the traction green), C #104e64 (--chart-3, oklch(0.398 0.07 227.392)). */
+
+@font-face {
+  font-family: "Report Sans";
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@page {
+  size: A4;
+  margin: 12mm 22mm 16mm 22mm;
+
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Report Sans", sans-serif;
+    font-size: 9.1pt;
+    color: #64748b;
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+
+  @bottom-left {
+    content: "Continuum Tracker MCP";
+    font-family: "Report Sans", sans-serif;
+    font-size: 9.1pt;
+    color: #292478;
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+}
+
+:root {
+  --fs-title: 20.7pt;
+  --fs-heading: 15.8pt;
+  --fs-body: 11pt;
+  --fs-small: 9.1pt;
+  --ink: #3e3255;
+  --text: #64748b;
+  --link: #6d28d9;
+  --line: #e5e5e5;
+  --card-line: #dfdfe6;
+  --panel: #f1f0fd;
+  --logo-blue: #292478;
+  --primary: #5046e5;
+  --traction: #008236;
+  --cand-a: #5046e5;
+  --cand-b: #008236;
+  --cand-c: #104e64;
+  --destructive: #e7000b;
+  --box-grey: #e4e4e7;
+  --box-grey-text: #18181b;
+  --green-tile: #dcfce7;
+  --green-fg: #15803d;
+  --yellow-tile: #fef9c3;
+  --yellow-fg: #a16207;
+  --red-tile: #fee2e2;
+  --red-fg: #b91c1c;
+  --blue-tile: #d9f5ff;
+  --blue-fg: #0084d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* The body style. */
+body {
+  margin: 0;
+  font-family: "Report Sans", "Segoe UI", sans-serif;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+/* The page frame: a one-column table whose header row Chromium repeats on every printed page.
+   The running header lives in that row and is filled with textContent. The fixed layout keeps the table at the page
+   width, so a long running header is cut with an ellipsis instead of widening the page. */
+table.frame {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: inherit;
+}
+
+td.frame-cell {
+  padding: 0;
+  border: none;
+  vertical-align: top;
+}
+
+/* The space under the running header on every page. */
+.frame-head td.frame-cell {
+  padding-bottom: 6mm;
+}
+
+/* The running header: only the title of the document, in the small style over a hairline. */
+.running-header {
+  height: 9mm;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text);
+  border-bottom: 0.75pt solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  padding-top: 2mm;
+  display: flex;
+  gap: 6mm;
+}
+
+.header-part {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Screen view: the A4 pages one under the other on the website's page colour, close to the print. */
+@media screen {
+  body {
+    background: #fbfbff;
+    padding: 12mm 0;
+  }
+
+  table.frame {
+    width: 210mm;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 0.75pt solid var(--line);
+  }
+
+  .report {
+    padding: 0 22mm 16mm 22mm;
+  }
+
+  .running-header {
+    margin: 0 22mm;
+  }
+}
+
+/* ---------- The title and the headings ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  break-after: avoid;
+}
+
+/* The title style. */
+h1 {
+  font-size: var(--fs-title);
+  line-height: 1.05;
+}
+
+/* The heading style, for every heading under the title. Compact margins. */
+h2,
+h3,
+h4 {
+  font-size: var(--fs-heading);
+  line-height: 1.08;
+  margin: 6mm 0 2.2mm;
+}
+
+h3,
+h4 {
+  margin: 4.4mm 0 1.8mm;
+}
+
+/* ---------- Body text ---------- */
+
+p {
+  margin: 0 0 2.4mm;
+}
+
+ul,
+ol {
+  margin: 1.6mm 0 3mm;
+  padding-left: 5.6mm;
+  line-height: 1.5;
+}
+
+li {
+  margin: 0 0 1.2mm;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.5pt;
+  text-underline-offset: 1.2pt;
+}
+
+/* The small style (.text-note): captions, legends, notes, tables, badges, eyebrows. */
+.small,
+.caption,
+.more,
+.code-path,
+.quote-meta,
+.note-line,
+.legend,
+.badge,
+.cite,
+.cite-plain,
+.assumption,
+.warning-box,
+.confidence,
+.meta,
+.index-entry,
+.session-head,
+.quote-id,
+.series-lines,
+.chart-reason,
+.status-label,
+.decides-link,
+.tag,
+.tag-note,
+.eyebrow,
+.diagram-box {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.small,
+.caption,
+.more,
+.code-path,
+.quote-meta,
+.confidence,
+.meta,
+.chart-reason,
+.status-label,
+.tag-note {
+  color: var(--text);
+}
+
+/* A citation: a link in the small style, right after the sentence, without an underline. */
+.cite {
+  color: var(--link);
+  text-decoration: none;
+  margin-left: 0.8mm;
+  white-space: nowrap;
+}
+
+.cite-plain {
+  margin-left: 0.8mm;
+}
+
+.assumption {
+  color: var(--yellow-fg);
+  margin-left: 0.8mm;
+}
+
+/* An anchor of a cited quote: underlined, never bold. */
+.anchor-mark {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.5pt;
+  text-underline-offset: 1.2pt;
+}
+
+/* The one bold of the body and small styles. */
+.report thead th,
+.lead,
+.count,
+.candidate-row .title-line,
+.eyebrow,
+.diagram-box,
+.tag,
+.status-badge {
+  font-weight: 600;
+}
+
+/* Bold text is ink, as the website's strong (--c-text-strong), so a lead word and a count stand out of slate text. */
+.lead,
+.count {
+  color: var(--ink);
+}
+
+/* ---------- Parts: each a chapter on a new page ---------- */
+
+.part {
+  break-before: page;
+}
+
+/* The chapter opener: a full-width violet rule, the product as the eyebrow, then the title with its number in a
+   violet box, all in the title style, so the four chapters stand apart from every section heading. */
+.chapter {
+  margin: 0 0 4mm;
+  break-after: avoid;
+}
+
+.chapter-rule {
+  height: 1.5mm;
+  border-radius: 0.75mm;
+  background: var(--link);
+  margin: 0 0 3.4mm;
+}
+
+.chapter .eyebrow {
+  margin-bottom: 1.3mm;
+}
+
+.chapter-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.7mm 3.4mm;
+}
+
+.chapter-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9mm;
+  height: 9mm;
+  padding: 0 1.8mm;
+  border-radius: 1.8mm;
+  color: #ffffff;
+  background: var(--link);
+}
+
+.chapter-title .tag {
+  margin-left: 0;
+}
+
+/* The label of a chapter, a section or a data point: the key's diagram boxes in the app badge shape, after the
+   heading, and the few words after it in the small style. */
+.tag {
+  display: inline-block;
+  margin-left: 1.4mm;
+  padding: 0 1.3mm;
+  border-radius: 1mm;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* A label that starts its line: a sentence of the AI agent inside a predictable section, the two words in How
+   Continuum decides. */
+.tag.tag-start {
+  margin-left: 0;
+}
+
+.tag.predictable {
+  color: #ffffff;
+  background: var(--link);
+}
+
+.tag.one-off {
+  color: var(--box-grey-text);
+  background: var(--box-grey);
+}
+
+.tag-note {
+  margin-left: 1.2mm;
+  vertical-align: middle;
+}
+
+.part-a {
+  break-before: auto;
+  padding-top: 0;
+}
+
+/* ---------- Part A: two fixed A4 content boxes, the same in screen and print ----------
+   Page area 269 mm (297 mm less the 12 mm and 16 mm margins), less the 9 mm running header, the 6 mm under it and
+   2 mm of slack. */
+
+.a-page {
+  height: 252mm;
+  overflow: hidden;
+  position: relative;
+}
+
+.a-page + .a-page {
+  break-before: page;
+}
+
+.a-page-content > :first-child {
+  margin-top: 0;
+}
+
+/* A block that opens a page starts at its top: its heading's top margin would otherwise show through it. */
+.a-page-content > :first-child > h2:first-child {
+  margin-top: 0;
+}
+
+/* The eyebrow: the website's label over a heading, uppercase, letter-spaced, violet, 8 px above what it names. */
+.eyebrow {
+  display: block;
+  margin: 0 0 1.7mm;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--link);
+}
+
+
+/* The problem statement in the body size: it can be a whole paragraph. */
+.statement {
+  margin: 0 0 5mm;
+}
+
+/* The website's card (.compare-card--boxed): white, radius 24 px, padding 32 px. Its soft shadow needs alpha, so the
+   card has a hairline border in the shadow's colour made opaque instead. */
+.card {
+  background: #ffffff;
+  border: 0.75pt solid var(--card-line);
+  border-radius: 5.2mm;
+  padding: 5.2mm 6.9mm;
+  break-inside: avoid;
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* The recommendation card's border takes the colour of its status, the app's tile foregrounds. */
+.card.ready {
+  border-color: var(--green-fg);
+}
+
+.card.hypothesis,
+.card.needs-review {
+  border-color: var(--yellow-fg);
+}
+
+.card.insufficient {
+  border-color: var(--red-fg);
+}
+
+/* The card's first line: the eyebrow with its label, and the report status with its badge on the right. */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.card-head .eyebrow {
+  margin: 0;
+}
+
+.card-label,
+.status-group {
+  display: flex;
+  align-items: center;
+  gap: 1.7mm;
+}
+
+.card-label .tag {
+  margin-left: 0;
+}
+
+/* How Continuum decides, linked next to the status badge. */
+.decides-link {
+  margin-left: 1.7mm;
+}
+
+/* The heading of a card (the website card's h3, 12 px under it). */
+.card h2,
+.card h3 {
+  margin: 1.7mm 0 2.6mm;
+}
+
+/* The status badge: the app badge shape on the app's tile pair, a link to the report status. */
+.status-badge {
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.3mm 2.2mm;
+  border: 0.75pt solid var(--green-tile);
+  border-radius: 1.4mm;
+}
+
+.status-badge.ready {
+  color: var(--green-fg);
+  background: var(--green-tile);
+  border-color: var(--green-tile);
+}
+
+.status-badge.hypothesis,
+.status-badge.needs-review {
+  color: var(--yellow-fg);
+  background: var(--yellow-tile);
+  border-color: var(--yellow-tile);
+}
+
+.status-badge.insufficient {
+  color: var(--red-fg);
+  background: var(--red-tile);
+  border-color: var(--red-tile);
+}
+
+/* The status lines in the card: two columns, Why and What would change it, with no borders, no fill and no edge.
+   The status word links to How Continuum decides. */
+.report table.status-table {
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  background: none;
+}
+
+.report .status-table th,
+.report .status-table td {
+  width: 50%;
+  padding: 0.6mm 5mm 0.6mm 0;
+  border: none;
+}
+
+.report .status-table thead th {
+  background: none;
+}
+
+.status-table a.status {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The key: says once which parts are predictable and which one-off, in the website's diagram style.
+   Each line is its diagram box (.ctx__box: radius 14 px, padding 16 px 18 px, 175 px wide, bold, centred), then the
+   sentence in the body size. */
+.key {
+  margin: 5mm 0 0;
+  display: grid;
+  grid-template-columns: 37.6mm 1fr;
+  align-items: center;
+  gap: 1.3mm 3.4mm;
+  break-inside: avoid;
+}
+
+.key p {
+  display: contents;
+}
+
+.diagram-box {
+  display: block;
+  border-radius: 3mm;
+  padding: 2.4mm 3.9mm;
+  text-align: center;
+}
+
+.diagram-box.predictable {
+  color: #ffffff;
+  background: var(--link);
+}
+
+.diagram-box.one-off {
+  color: var(--box-grey-text);
+  background: var(--box-grey);
+}
+
+/* A short note: the website's lavender band in the small style. */
+.note-line {
+  margin: 4mm 0 0;
+  border-radius: 3.4mm;
+  padding: 2.2mm 5.2mm;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* ---------- Figures: the app's chart on white, the legend under it, a plain caption under the figure ---------- */
+
+.chart-block {
+  break-inside: avoid;
+}
+
+.figure {
+  margin: 2.6mm 0 1.3mm;
+}
+
+h2 + .figure,
+h3 + .figure {
+  margin-top: 0;
+}
+
+/* The caption under a figure. */
+.caption {
+  margin: 1.3mm 0 4.3mm;
+}
+
+/* The legend under the chart (the app's LegendItem row): centred, 24 px between entries, 8 px from dot to name. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6mm 5.2mm;
+  margin: 1.3mm 0 0;
+  color: var(--ink);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.7mm;
+  white-space: nowrap;
+}
+
+/* The app's legend dot (size-2, rounded-full). */
+.legend-dot {
+  display: inline-block;
+  width: 1.7mm;
+  height: 1.7mm;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.legend-dot.existing {
+  background: var(--primary);
+}
+
+.legend-dot.traction {
+  background: var(--traction);
+}
+
+/* A decision's legend entry: a short piece of the line, so the dash tells the candidates apart. */
+.legend-line {
+  display: inline-block;
+  width: 5mm;
+  height: 0;
+  border-top: 2pt solid var(--ink);
+}
+
+.legend-line.cand-a {
+  border-top-color: var(--cand-a);
+}
+
+.legend-line.cand-b {
+  border-top-color: var(--cand-b);
+}
+
+.legend-line.cand-c {
+  border-top-color: var(--cand-c);
+}
+
+.legend-line.dash-b {
+  border-top-style: dashed;
+}
+
+.legend-line.dash-c {
+  border-top-style: dotted;
+}
+
+/* An SVG chart: one viewBox unit is one CSS pixel, so its text prints in the small style. */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The summary chart of an analysis: 48 mm. */
+.chart-a {
+  height: 48mm;
+}
+
+.chart-b {
+  height: 66mm;
+}
+
+.chart-small {
+  height: 46mm;
+}
+
+/* A decision's two charts side by side: 48 mm, the height of the analysis chart (so page 1 holds the chapter
+   opener and the key). */
+.chart-half {
+  height: 48mm;
+}
+
+/* The weekly activity: the trend curves only. */
+.chart-weekly {
+  height: 40mm;
+}
+
+/* The app's grid: dashed 3 3, horizontal only, in the border colour. */
+.chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chart .axis-text,
+.chart .stop-text {
+  font-family: "Report Sans", sans-serif;
+  font-size: var(--fs-small);
+  fill: var(--text);
+}
+
+.chart .stop-text {
+  fill: var(--ink);
+}
+
+.chart .line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .line.existing {
+  stroke: var(--primary);
+}
+
+.chart .line.traction {
+  stroke: var(--traction);
+}
+
+.chart .line.cand-a {
+  stroke: var(--cand-a);
+}
+
+.chart .line.cand-b {
+  stroke: var(--cand-b);
+}
+
+.chart .line.cand-c {
+  stroke: var(--cand-c);
+}
+
+.chart .line.dash-b {
+  stroke-dasharray: 5 5;
+  stroke-linecap: butt;
+}
+
+.chart .line.dash-c {
+  stroke-dasharray: 1.5 4;
+}
+
+.chart .stop-line {
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+.chart .stop-line.shipped {
+  stroke: var(--traction);
+}
+
+.chart .stop-line.archived {
+  stroke: var(--destructive);
+}
+
+.weekly-block {
+  break-inside: avoid;
+}
+
+/* An empty chart: the frame and the grid with "No data" over its middle, on a white halo over the grid lines,
+   and the reason in the small style under it. */
+.chart .no-data-text {
+  font-family: "Report Sans", sans-serif;
+  font-size: var(--fs-body);
+  fill: var(--ink);
+  stroke: #ffffff;
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.chart-reason {
+  margin: 1.3mm 0 0;
+}
+
+/* The decision's two charts side by side (gap 16 px). */
+.charts-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.4mm;
+}
+
+.series-lines {
+  margin: 0 0 2.4mm;
+}
+
+/* ---------- Tables: the article's table (border, radius 16 px, lavender head row) ---------- */
+
+.report table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0.75pt solid var(--line);
+  border-radius: 3.4mm;
+  overflow: hidden;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  margin: 2.6mm 0 1.7mm;
+  background: #ffffff;
+  break-inside: avoid;
+}
+
+.report th,
+.report td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1.5mm 2.2mm;
+  border-bottom: 0.75pt solid var(--line);
+  color: var(--text);
+}
+
+.report tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.report th,
+.tag-note {
+  font-weight: 400;
+}
+
+.report thead th {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.report tr {
+  break-inside: avoid;
+}
+
+td.nowrap,
+th.nowrap,
+td.num,
+th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A paragraph or a warning in a cell keeps no space under it. */
+.report td > p:last-child,
+.report td > .warning-box:last-child {
+  margin-bottom: 0;
+}
+
+/* The summary's tables: the evidence (a column per kind of evidence, or per candidate) and the risk, the exclusions
+   and the next step side by side. */
+.evidence-table:not(.decide) td,
+.evidence-table:not(.decide) th,
+.summary-table td,
+.summary-table th {
+  width: 33.3%;
+}
+
+.side-table th:first-child,
+.side-table td:first-child,
+.evidence-table.decide th:first-child,
+.evidence-table.decide td:first-child {
+  width: 34mm;
+  color: var(--ink);
+}
+
+.side-table th.cand-col {
+  border-bottom: 1.5pt solid var(--line);
+}
+
+.side-table th.cand-a {
+  border-bottom-color: var(--cand-a);
+}
+
+.side-table th.cand-b {
+  border-bottom-color: var(--cand-b);
+}
+
+.side-table th.cand-c {
+  border-bottom-color: var(--cand-c);
+}
+
+.confidence {
+  margin: 1.3mm 0 2.4mm;
+}
+
+/* ---------- The recommendation on page 2: the same card ---------- */
+
+.recommendation {
+  margin: 0 0 1.7mm;
+}
+
+.meta {
+  margin: 0 0 2.4mm;
+}
+
+/* The market pattern a recommendation follows: body text, the pattern name in bold. */
+.pattern-line {
+  margin: 0 0 2.4mm;
+}
+
+/* ---------- Since the last analysis ---------- */
+
+.since ul {
+  margin-top: 0;
+}
+
+.since-decide ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* ---------- The candidates of a decision ---------- */
+
+.candidates {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 5mm;
+}
+
+.candidate-row {
+  display: grid;
+  grid-template-columns: 8mm 1fr;
+  gap: 0 2.2mm;
+  margin: 0 0 2.2mm;
+}
+
+.candidate-row p {
+  margin: 0;
+}
+
+.candidate-row .title-line {
+  color: var(--ink);
+}
+
+/* A candidate's letter in its colour, in the size of the text around it. */
+.letter {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+  color: #ffffff;
+  background: var(--ink);
+  border-radius: 1mm;
+  padding: 0 0.35em;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.candidate-row .letter {
+  align-self: start;
+  margin-top: 0.3mm;
+}
+
+.letter.cand-a {
+  background: var(--cand-a);
+}
+
+.letter.cand-b {
+  background: var(--cand-b);
+}
+
+.letter.cand-c {
+  background: var(--cand-c);
+}
+
+.candidate-head {
+  display: flex;
+  align-items: baseline;
+  gap: 2.2mm;
+}
+
+/* ---------- Warnings: the app's yellow and red tiles ---------- */
+
+.warning-box {
+  background: var(--yellow-tile);
+  color: var(--ink);
+  border-radius: 3.4mm;
+  padding: 2.2mm 4.7mm;
+  margin: 0 0 2.4mm;
+  break-inside: avoid;
+}
+
+.warning-page {
+  background: var(--yellow-tile);
+  border-radius: 3.4mm;
+  padding: 8.2mm;
+  margin: 6mm 0 8.2mm;
+}
+
+.warning-page h1 {
+  margin-bottom: 3.4mm;
+}
+
+/* ---------- Part B, C and D ---------- */
+
+.part-title {
+  margin-bottom: 2.2mm;
+}
+
+.part-intro {
+  color: var(--ink);
+}
+
+/* An entry: open text with a hairline under it. */
+.box {
+  padding: 2.2mm 0 2.6mm;
+  border-bottom: 0.75pt solid var(--line);
+  break-inside: avoid;
+}
+
+.box p:last-child {
+  margin-bottom: 0;
+}
+
+.box.hypothesis-box {
+  border-bottom: none;
+  border-radius: 3.4mm;
+  padding: 3.4mm 5.2mm;
+  margin: 2.6mm 0;
+  color: var(--ink);
+  background: var(--yellow-tile);
+}
+
+.item-title {
+  color: var(--ink);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm;
+  margin: 1mm 0 2.2mm;
+}
+
+/* The app's badge shape: an opaque tile fill, small radius, normal case. */
+.badge {
+  display: inline-block;
+  margin-left: 1.4mm;
+  line-height: 1.45;
+  padding: 0 1.8mm;
+  border-radius: 1mm;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.badges .badge,
+.card-head .badge {
+  margin-left: 0;
+}
+
+.badge.live {
+  background: var(--yellow-tile);
+  color: var(--yellow-fg);
+}
+
+.badge.new {
+  background: var(--blue-tile);
+  color: var(--blue-fg);
+}
+
+.badge.flag {
+  background: var(--red-tile);
+  color: var(--red-fg);
+}
+
+.session {
+  margin: 0 0 2.6mm;
+  break-inside: avoid-page;
+}
+
+.session-head {
+  color: var(--ink);
+  border-bottom: 0.75pt solid var(--line);
+  padding-bottom: 1mm;
+  margin-bottom: 1.7mm;
+}
+
+.quote,
+.item {
+  display: grid;
+  grid-template-columns: 15mm 1fr;
+  gap: 2.2mm;
+  break-inside: avoid;
+}
+
+.quote {
+  margin-bottom: 2.2mm;
+}
+
+.item {
+  padding: 2.2mm 0;
+  border-bottom: 0.75pt solid var(--line);
+}
+
+.quote-id {
+  color: var(--link);
+  padding-top: 0.8mm;
+}
+
+.columns-2 {
+  column-count: 2;
+  column-gap: 7mm;
+}
+
+.columns-2 li {
+  break-inside: avoid;
+}
+
+.code-path {
+  overflow-wrap: anywhere;
+}
+
+.index-entry {
+  display: grid;
+  grid-template-columns: 18mm 1fr;
+  gap: 2.2mm;
+  padding: 1.5mm 0;
+  border-bottom: 0.75pt solid var(--line);
+  break-inside: avoid;
+}
+
+.check-row td:first-child {
+  white-space: nowrap;
+}
+
+.result-pass {
+  color: var(--green-fg);
+}
+
+.result-fail {
+  color: var(--destructive);
+}
+
+.result-note,
+.result-skipped {
+  color: var(--yellow-fg);
+}
+
+/* How Continuum decides. */
+table.decides-table td:first-child {
+  width: 36mm;
+  color: var(--ink);
+}
+
+table.decides-table td:last-child {
+  width: 36mm;
+}
+
+.dossier {
+  break-before: page;
+}
